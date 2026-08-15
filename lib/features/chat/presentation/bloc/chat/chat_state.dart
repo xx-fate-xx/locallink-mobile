@@ -1,0 +1,36 @@
+import 'package:equatable/equatable.dart';
+import '../../../domain/entities/message.dart';
+
+abstract class ChatState extends Equatable {
+  @override
+  List<Object?> get props => [];
+}
+
+class ChatInitial extends ChatState {}
+
+class ChatLoading extends ChatState {}
+
+class ChatLoaded extends ChatState {
+  final List<Message> messages;
+  final bool hasMore;
+  final bool isLoadingOlder;
+
+  ChatLoaded(
+    this.messages, {
+    this.hasMore = true,
+    this.isLoadingOlder = false,
+  });
+
+  @override
+  List<Object?> get props => [messages, hasMore, isLoadingOlder];
+}
+
+class ChatSending extends ChatState {}
+
+class ChatError extends ChatState {
+  final String message;
+  ChatError(this.message);
+
+  @override
+  List<Object?> get props => [message];
+}
